@@ -1,0 +1,1150 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Product OS — Master Plan</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --black: #0D0D0D;
+    --cream: #F5F0E8;
+    --orange: #E8521A;
+    --amber: #F2A93B;
+    --white: #FFFFFF;
+    --dark: #1A1A1A;
+    --mid: #2E2E2E;
+    --green: #2ECC71;
+    --blue: #3B82F6;
+    --purple: #8B5CF6;
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body {
+    background: var(--cream);
+    font-family: 'DM Sans', sans-serif;
+    color: var(--black);
+    overflow-x: hidden;
+  }
+
+/* ── HEADER ── */
+header {
+background: var(–black);
+padding: 48px 40px 40px;
+position: relative;
+overflow: hidden;
+}
+header::after {
+content:’’;
+position:absolute;
+width:400px;height:400px;
+border-radius:50%;
+background: radial-gradient(circle, rgba(232,82,26,0.18) 0%, transparent 70%);
+top:-100px;right:-80px;
+pointer-events:none;
+}
+.header-inner { max-width: 900px; margin: 0 auto; position:relative; z-index:1; }
+.logo-row {
+display:flex; align-items:center; gap:12px;
+font-family:‘Nunito’,sans-serif; font-weight:900; font-size:22px;
+color:white; margin-bottom:16px;
+}
+.logo-dot {
+width:32px;height:32px;border-radius:8px;
+background:var(–orange);
+display:flex;align-items:center;justify-content:center;
+}
+.logo-dot svg { width:18px;height:18px; }
+.logo-os { color:var(–orange); }
+header h1 {
+font-family:‘Nunito’,sans-serif;
+font-size:clamp(28px,5vw,48px);
+font-weight:900;
+color:white;
+line-height:1.1;
+margin-bottom:12px;
+}
+header h1 span { color:var(–orange); }
+header p {
+color:rgba(255,255,255,0.5);
+font-size:15px;
+max-width:500px;
+line-height:1.6;
+}
+.header-meta {
+display:flex; gap:20px; margin-top:24px; flex-wrap:wrap;
+}
+.meta-pill {
+background:rgba(255,255,255,0.08);
+border:1px solid rgba(255,255,255,0.12);
+color:rgba(255,255,255,0.7);
+font-size:12px;
+padding:6px 14px;
+border-radius:100px;
+letter-spacing:0.05em;
+}
+.meta-pill span { color:var(–amber); font-weight:600; }
+
+/* doodle in header */
+.h-doodle { position:absolute; pointer-events:none; }
+@keyframes spin { from{transform:rotate(0deg)} to{transform:rotate(360deg)} }
+@keyframes float { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-8px)} }
+
+/* ── PROGRESS BAR ── */
+.progress-bar {
+background: var(–dark);
+padding: 20px 40px;
+display:flex; gap:8px; align-items:center;
+}
+.progress-inner { max-width:900px; margin:0 auto; width:100%; display:flex; align-items:center; gap:16px; }
+.progress-label { color:rgba(255,255,255,0.4); font-size:12px; letter-spacing:0.1em; text-transform:uppercase; white-space:nowrap; }
+.progress-track { flex:1; height:6px; background:rgba(255,255,255,0.08); border-radius:3px; overflow:hidden; }
+.progress-fill { height:100%; background: linear-gradient(90deg, var(–orange), var(–amber)); border-radius:3px; width:0%; transition:width 1s ease; }
+.progress-pct { color:var(–amber); font-size:13px; font-weight:700; white-space:nowrap; }
+
+/* ── TABS ── */
+.tabs {
+background: var(–dark);
+padding: 0 40px;
+display:flex; gap:4px;
+border-bottom: 2px solid rgba(255,255,255,0.06);
+overflow-x:auto;
+}
+.tab {
+padding:14px 20px;
+font-size:13px;
+font-weight:600;
+color:rgba(255,255,255,0.4);
+cursor:pointer;
+border-bottom:3px solid transparent;
+white-space:nowrap;
+transition:all 0.2s;
+background:none;border:none;border-bottom:3px solid transparent;
+font-family:‘DM Sans’,sans-serif;
+}
+.tab:hover { color:rgba(255,255,255,0.7); }
+.tab.active { color:white; border-bottom-color:var(–orange); }
+
+/* ── MAIN ── */
+main { max-width:900px; margin:0 auto; padding:40px; }
+.tab-panel { display:none; }
+.tab-panel.active { display:block; }
+
+/* ── WEEK BLOCK ── */
+.week-block {
+margin-bottom:40px;
+}
+.week-header {
+display:flex; align-items:center; gap:14px;
+margin-bottom:20px;
+}
+.week-badge {
+background:var(–black);
+color:white;
+font-family:‘Nunito’,sans-serif;
+font-weight:800;
+font-size:12px;
+padding:6px 14px;
+border-radius:100px;
+letter-spacing:0.05em;
+text-transform:uppercase;
+white-space:nowrap;
+}
+.week-badge.orange { background:var(–orange); }
+.week-badge.amber { background:var(–amber); color:var(–black); }
+.week-badge.green { background:var(–green); color:var(–black); }
+.week-title {
+font-family:‘Nunito’,sans-serif;
+font-weight:800;
+font-size:20px;
+}
+.week-dates {
+font-size:12px;
+color:rgba(0,0,0,0.4);
+margin-left:auto;
+white-space:nowrap;
+}
+
+/* ── TASK CARD ── */
+.task-card {
+background:white;
+border-radius:16px;
+padding:20px 24px;
+margin-bottom:12px;
+display:flex;
+gap:16px;
+align-items:flex-start;
+border:1.5px solid rgba(0,0,0,0.06);
+transition:all 0.2s;
+cursor:pointer;
+}
+.task-card:hover { border-color:var(–orange); box-shadow:0 4px 20px rgba(232,82,26,0.1); }
+.task-card.done { opacity:0.5; }
+.task-card.done .task-title { text-decoration:line-through; }
+
+.task-check {
+width:22px;height:22px;
+border-radius:6px;
+border:2px solid rgba(0,0,0,0.15);
+flex-shrink:0;
+margin-top:2px;
+display:flex;align-items:center;justify-content:center;
+transition:all 0.2s;
+cursor:pointer;
+}
+.task-card.done .task-check {
+background:var(–orange);
+border-color:var(–orange);
+}
+.task-check svg { display:none; }
+.task-card.done .task-check svg { display:block; }
+
+.task-body { flex:1; }
+.task-top { display:flex; align-items:flex-start; gap:10px; flex-wrap:wrap; }
+.task-title {
+font-family:‘Nunito’,sans-serif;
+font-weight:800;
+font-size:15px;
+flex:1;
+min-width:200px;
+line-height:1.3;
+}
+.task-tag {
+font-size:10px;
+font-weight:600;
+letter-spacing:0.08em;
+text-transform:uppercase;
+padding:3px 10px;
+border-radius:100px;
+white-space:nowrap;
+flex-shrink:0;
+}
+.tag-setup { background:#EEF2FF; color:#4338CA; }
+.tag-content { background:#FFF7ED; color:#C2410C; }
+.tag-automation { background:#F0FDF4; color:#15803D; }
+.tag-brand { background:#FDF4FF; color:#7E22CE; }
+.tag-strategy { background:#FFF1F2; color:#BE123C; }
+
+.task-desc {
+font-size:13px;
+color:rgba(0,0,0,0.55);
+line-height:1.7;
+margin-top:8px;
+}
+.task-desc strong { color:var(–black); font-weight:600; }
+
+.task-meta {
+display:flex; gap:8px; margin-top:12px; flex-wrap:wrap;
+}
+.task-chip {
+font-size:11px;
+color:rgba(0,0,0,0.45);
+background:rgba(0,0,0,0.04);
+padding:3px 10px;
+border-radius:100px;
+display:flex; align-items:center; gap:4px;
+}
+
+/* copy block inside task */
+.copy-block {
+background:var(–cream);
+border-radius:10px;
+padding:14px 16px;
+margin-top:12px;
+font-size:13px;
+line-height:1.8;
+color:var(–black);
+border-left:3px solid var(–orange);
+font-style:italic;
+position:relative;
+}
+.copy-btn {
+position:absolute;
+top:10px;right:10px;
+background:var(–orange);
+color:white;
+border:none;
+border-radius:6px;
+font-size:10px;
+font-weight:600;
+padding:4px 10px;
+cursor:pointer;
+font-family:‘DM Sans’,sans-serif;
+letter-spacing:0.05em;
+}
+.copy-btn:hover { background:#c94415; }
+
+/* ── AUTOMATION CARDS ── */
+.auto-grid {
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:20px;
+margin-bottom:32px;
+}
+.auto-card {
+background:var(–black);
+border-radius:20px;
+padding:28px;
+color:white;
+position:relative;
+overflow:hidden;
+}
+.auto-card::before {
+content:’’;
+position:absolute;
+width:200px;height:200px;
+border-radius:50%;
+background:radial-gradient(circle, rgba(232,82,26,0.2) 0%, transparent 70%);
+top:-60px;right:-60px;
+pointer-events:none;
+}
+.auto-num {
+font-family:‘Nunito’,sans-serif;
+font-size:11px;
+font-weight:800;
+letter-spacing:0.2em;
+text-transform:uppercase;
+color:var(–orange);
+margin-bottom:10px;
+}
+.auto-title {
+font-family:‘Nunito’,sans-serif;
+font-weight:900;
+font-size:17px;
+line-height:1.2;
+margin-bottom:10px;
+}
+.auto-desc {
+font-size:13px;
+color:rgba(255,255,255,0.5);
+line-height:1.7;
+margin-bottom:16px;
+}
+.auto-flow {
+display:flex;
+flex-wrap:wrap;
+gap:6px;
+align-items:center;
+}
+.flow-step {
+background:rgba(255,255,255,0.08);
+font-size:11px;
+padding:4px 10px;
+border-radius:6px;
+color:rgba(255,255,255,0.7);
+}
+.flow-arrow { color:var(–orange); font-size:13px; }
+.auto-week {
+margin-top:16px;
+font-size:11px;
+color:var(–amber);
+font-weight:600;
+letter-spacing:0.05em;
+}
+.auto-content-hook {
+margin-top:12px;
+background:rgba(242,169,59,0.1);
+border-radius:8px;
+padding:10px 12px;
+font-size:12px;
+color:var(–amber);
+line-height:1.6;
+}
+
+/* ── SECTION DIVIDER ── */
+.divider {
+height:2px;
+background:rgba(0,0,0,0.06);
+border-radius:1px;
+margin:32px 0;
+}
+
+/* ── BIO CARDS ── */
+.bio-grid { display:grid; grid-template-columns:1fr; gap:16px; }
+.bio-card {
+background:white;
+border-radius:16px;
+padding:24px;
+border:1.5px solid rgba(0,0,0,0.06);
+}
+.bio-platform {
+display:flex;align-items:center;gap:10px;
+margin-bottom:14px;
+}
+.bio-icon {
+width:32px;height:32px;border-radius:8px;
+display:flex;align-items:center;justify-content:center;
+font-size:16px;
+font-weight:700;
+font-family:‘Nunito’,sans-serif;
+}
+.bio-li { background:#0A66C2; color:white; }
+.bio-x { background:#000; color:white; font-size:13px; }
+.bio-ig { background:linear-gradient(135deg,#f09433,#e6683c,#dc2743,#cc2366,#bc1888); color:white; }
+.bio-platform-name {
+font-family:‘Nunito’,sans-serif;
+font-weight:800;
+font-size:15px;
+}
+.bio-text {
+font-size:14px;
+line-height:1.8;
+color:var(–black);
+background:var(–cream);
+padding:14px 16px;
+border-radius:10px;
+border-left:3px solid var(–orange);
+position:relative;
+}
+
+/* ── FOOTER ── */
+footer {
+background:var(–black);
+padding:40px;
+text-align:center;
+margin-top:60px;
+}
+footer .f-logo {
+font-family:‘Nunito’,sans-serif;
+font-weight:900;
+font-size:22px;
+color:white;
+margin-bottom:6px;
+}
+footer .f-logo span { color:var(–orange); }
+footer p { font-size:13px; color:rgba(255,255,255,0.35); }
+
+@media(max-width:640px){
+header,main,.tabs,.progress-bar{ padding-left:20px;padding-right:20px; }
+.auto-grid{ grid-template-columns:1fr; }
+.week-dates{ display:none; }
+}
+</style>
+
+</head>
+<body>
+
+<!-- HEADER -->
+
+<header>
+  <!-- doodles -->
+  <svg class="h-doodle" style="top:20px;right:160px;width:36px;opacity:0.4;animation:spin 14s linear infinite;" viewBox="0 0 40 40" fill="none">
+    <path d="M20 2C20 2 21 14 28 20C21 26 20 38 20 38C20 38 19 26 12 20C19 14 20 2 20 2Z" fill="#F2A93B"/>
+    <path d="M2 20C2 20 14 21 20 28C26 21 38 20 38 20C38 20 26 19 20 12C14 19 2 20 2 20Z" fill="#F2A93B"/>
+  </svg>
+  <svg class="h-doodle" style="bottom:20px;right:60px;width:44px;opacity:0.25;animation:float 5s ease-in-out infinite;" viewBox="0 0 44 44" fill="none">
+    <circle cx="22" cy="22" r="18" stroke="#E8521A" stroke-width="2.5" stroke-dasharray="5 4"/>
+  </svg>
+
+  <div class="header-inner">
+    <div class="logo-row">
+      <div class="logo-dot">
+        <svg viewBox="0 0 18 18" fill="none">
+          <rect x="1" y="1" width="7" height="7" rx="2" fill="white"/>
+          <rect x="10" y="1" width="7" height="7" rx="2" fill="white" opacity="0.5"/>
+          <rect x="1" y="10" width="7" height="7" rx="2" fill="white" opacity="0.5"/>
+          <rect x="10" y="10" width="7" height="7" rx="2" fill="white"/>
+        </svg>
+      </div>
+      Product <span class="logo-os">OS</span>
+    </div>
+    <h1>Your <span>Master Plan</span><br>May – June 2025</h1>
+    <p>Everything in one place — brand setup, social launch, content calendar, and 4 automations to build this month.</p>
+    <div class="header-meta">
+      <div class="meta-pill">Built by <span>Morenike Adeyemi</span></div>
+      <div class="meta-pill"><span>4</span> Automations to build</div>
+      <div class="meta-pill"><span>May 7 – Jun 30</span></div>
+    </div>
+  </div>
+</header>
+
+<!-- PROGRESS -->
+
+<div class="progress-bar">
+  <div class="progress-inner">
+    <span class="progress-label">Progress</span>
+    <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+    <span class="progress-pct" id="progressPct">0%</span>
+  </div>
+</div>
+
+<!-- TABS -->
+
+<div class="tabs">
+  <button class="tab active" onclick="switchTab('setup')">🏗️ Setup</button>
+  <button class="tab" onclick="switchTab('content')">📱 Content Plan</button>
+  <button class="tab" onclick="switchTab('automations')">⚡ Automations</button>
+  <button class="tab" onclick="switchTab('bios')">✍️ Bios & Handles</button>
+</div>
+
+<main>
+
+  <!-- ════════════════════════════
+       TAB 1 — SETUP
+  ════════════════════════════ -->
+
+  <div class="tab-panel active" id="tab-setup">
+
+```
+<!-- WEEK 1 -->
+<div class="week-block">
+  <div class="week-header">
+    <div class="week-badge orange">Week 1</div>
+    <div class="week-title">Foundation — Get Everything Live</div>
+    <div class="week-dates">May 7 – 13</div>
+  </div>
+
+  <div class="task-card" onclick="toggleTask(this)">
+    <div class="task-check"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 6l3 3 5-5" stroke="white" stroke-width="2" stroke-linecap="round"/></svg></div>
+    <div class="task-body">
+      <div class="task-top">
+        <div class="task-title">Claim @ProductOS handles on all 3 platforms</div>
+        <span class="task-tag tag-setup">Setup</span>
+      </div>
+      <div class="task-desc">Go to <strong>LinkedIn, X (Twitter), and Instagram</strong> and create the Product OS pages. You don't need to fill them out perfectly — just claim the handle before someone else does. Use <strong>@ProductOS</strong> or <strong>@ProductOS_HQ</strong> if taken. Even an empty page is enough for now so you can tag it from your personal posts.</div>
+      <div class="task-meta">
+        <span class="task-chip">📅 By May 8</span>
+        <span class="task-chip">⏱ 20 mins</span>
+        <span class="task-chip">LinkedIn · X · Instagram</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="task-card" onclick="toggleTask(this)">
+    <div class="task-check"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 6l3 3 5-5" stroke="white" stroke-width="2" stroke-linecap="round"/></svg></div>
+    <div class="task-body">
+      <div class="task-top">
+        <div class="task-title">Set up your personal profile bios (Morenike)</div>
+        <span class="task-tag tag-brand">Brand</span>
+      </div>
+      <div class="task-desc">Update your personal LinkedIn, X, and Instagram bios using the copy in the <strong>Bios & Handles</strong> tab. Add your profile photo and a banner if you have one. Use Product OS colours (black + orange) for any banner you create in Canva.</div>
+      <div class="task-meta">
+        <span class="task-chip">📅 By May 9</span>
+        <span class="task-chip">⏱ 30 mins</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="task-card" onclick="toggleTask(this)">
+    <div class="task-check"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 6l3 3 5-5" stroke="white" stroke-width="2" stroke-linecap="round"/></svg></div>
+    <div class="task-body">
+      <div class="task-top">
+        <div class="task-title">Set up Product OS page bios</div>
+        <span class="task-tag tag-brand">Brand</span>
+      </div>
+      <div class="task-desc">Once handles are claimed, add the Product OS bio copy, logo mark (from your brand file), and brand colours to each page. It doesn't need to be perfect — just look intentional. Use Canva with <strong>Nunito font, #0D0D0D black, #E8521A orange</strong>.</div>
+      <div class="task-meta">
+        <span class="task-chip">📅 By May 10</span>
+        <span class="task-chip">⏱ 45 mins</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="task-card" onclick="toggleTask(this)">
+    <div class="task-check"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 6l3 3 5-5" stroke="white" stroke-width="2" stroke-linecap="round"/></svg></div>
+    <div class="task-body">
+      <div class="task-top">
+        <div class="task-title">Set up Make account + connect Jira or Linear</div>
+        <span class="task-tag tag-automation">Automation</span>
+      </div>
+      <div class="task-desc">Create a free Make account at <strong>make.com</strong>. Connect your Jira or Linear workspace. Then connect an AI module — either OpenAI (GPT-4) or Anthropic (Claude). This is your foundation for all 4 automations this month. Get this done before you start building.</div>
+      <div class="task-meta">
+        <span class="task-chip">📅 By May 10</span>
+        <span class="task-chip">⏱ 1 hour</span>
+        <span class="task-chip">make.com</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="task-card" onclick="toggleTask(this)">
+    <div class="task-check"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 6l3 3 5-5" stroke="white" stroke-width="2" stroke-linecap="round"/></svg></div>
+    <div class="task-body">
+      <div class="task-top">
+        <div class="task-title">Make your first post — Introduction</div>
+        <span class="task-tag tag-content">Content</span>
+      </div>
+      <div class="task-desc">Your very first post as Morenike. Don't overthink it. Use the copy below — personalise if you want but keep it real and short. Tag <strong>@ProductOS</strong> at the end. Post on LinkedIn first, then repurpose to X.</div>
+      <div class="copy-block">
+        <button class="copy-btn" onclick="copyText(this)">COPY</button>
+        I've been a product designer, analyst, and PM — mostly at startups where you wear all the hats.<br><br>
+        Lately I've been thinking about how much time we lose as PMs to tasks that could just… run automatically.<br><br>
+        So I'm learning AI automation with Make. And I'm building something called Product OS — a resource for PMs, founders, and startup teams who want to work smarter.<br><br>
+        I'm starting from scratch and sharing everything as I go — the builds, the breakdowns, and the moments it all clicks.<br><br>
+        First up: I'm automating Jira ticket creation from a meeting transcript. No more manually writing tickets after every call.<br><br>
+        Follow along if that sounds useful 👇<br><br>
+        #ProductManagement #Automation #BuildingInPublic #ProductOS
+      </div>
+      <div class="task-meta">
+        <span class="task-chip">📅 May 12</span>
+        <span class="task-chip">LinkedIn + X</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- WEEK 2 -->
+<div class="week-block">
+  <div class="week-header">
+    <div class="week-badge amber">Week 2</div>
+    <div class="week-title">First Build + First Content Rhythm</div>
+    <div class="week-dates">May 14 – 20</div>
+  </div>
+
+  <div class="task-card" onclick="toggleTask(this)">
+    <div class="task-check"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 6l3 3 5-5" stroke="white" stroke-width="2" stroke-linecap="round"/></svg></div>
+    <div class="task-body">
+      <div class="task-top">
+        <div class="task-title">Build Automation #1 — Transcript → Jira/Linear Ticket</div>
+        <span class="task-tag tag-automation">Automation</span>
+      </div>
+      <div class="task-desc">Your first Make scenario. Input: paste a meeting transcript or conversation into a Tally form. Make sends it to AI, which returns: ticket type, user story, acceptance criteria, title, and suggested assignee. Make then creates the ticket in Jira or Linear automatically. <strong>Screen-record the whole build</strong> — this becomes 2–3 posts.</div>
+      <div class="task-meta">
+        <span class="task-chip">📅 May 14–16</span>
+        <span class="task-chip">⏱ 3–4 hours</span>
+        <span class="task-chip">Make + Tally + Jira/Linear + AI</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="task-card" onclick="toggleTask(this)">
+    <div class="task-check"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 6l3 3 5-5" stroke="white" stroke-width="2" stroke-linecap="round"/></svg></div>
+    <div class="task-body">
+      <div class="task-top">
+        <div class="task-title">Post #2 — "What I'm building and why"</div>
+        <span class="task-tag tag-content">Content</span>
+      </div>
+      <div class="task-desc">Share the idea behind Automation #1. Don't wait until it's done — post while you're building. Something like: <em>"PMs spend 20–30 mins writing tickets after every meeting. I'm building an automation that does it in seconds. Here's how it works."</em> Add a simple diagram or screenshot of your Make canvas.</div>
+      <div class="task-meta">
+        <span class="task-chip">📅 May 15</span>
+        <span class="task-chip">LinkedIn + X</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="task-card" onclick="toggleTask(this)">
+    <div class="task-check"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 6l3 3 5-5" stroke="white" stroke-width="2" stroke-linecap="round"/></svg></div>
+    <div class="task-body">
+      <div class="task-top">
+        <div class="task-title">Post #3 — "It's live. Here's the demo."</div>
+        <span class="task-tag tag-content">Content</span>
+      </div>
+      <div class="task-desc">Once Automation #1 works, post the screen recording or a short Loom walkthrough. Show the input (transcript) and output (ticket in Jira). Keep it under 60 seconds. Add a short caption: <em>"I just automated the most annoying part of my PM job."</em> This is your first big engagement post.</div>
+      <div class="task-meta">
+        <span class="task-chip">📅 May 18</span>
+        <span class="task-chip">LinkedIn + X + Instagram Reel</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- WEEK 3 -->
+<div class="week-block">
+  <div class="week-header">
+    <div class="week-badge green">Week 3</div>
+    <div class="week-title">Build 2 + Grow the Audience</div>
+    <div class="week-dates">May 21 – 27</div>
+  </div>
+
+  <div class="task-card" onclick="toggleTask(this)">
+    <div class="task-check"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 6l3 3 5-5" stroke="white" stroke-width="2" stroke-linecap="round"/></svg></div>
+    <div class="task-body">
+      <div class="task-top">
+        <div class="task-title">Build Automation #2 — Weekly PM Report from Jira/Linear</div>
+        <span class="task-tag tag-automation">Automation</span>
+      </div>
+      <div class="task-desc">Every Monday morning, Make pulls your open tickets, completed items, and blockers from Jira/Linear. Sends to AI which writes a clean weekly summary. Delivers it to your inbox or Slack. Format: What shipped, what's in progress, what's blocked, top 3 priorities this week.</div>
+      <div class="task-meta">
+        <span class="task-chip">📅 May 21–23</span>
+        <span class="task-chip">⏱ 2–3 hours</span>
+        <span class="task-chip">Make + Jira/Linear + AI + Slack/Email</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="task-card" onclick="toggleTask(this)">
+    <div class="task-check"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 6l3 3 5-5" stroke="white" stroke-width="2" stroke-linecap="round"/></svg></div>
+    <div class="task-body">
+      <div class="task-top">
+        <div class="task-title">Post #4 — "3 things every PM should automate"</div>
+        <span class="task-tag tag-content">Content</span>
+      </div>
+      <div class="task-desc">A value-led list post. Great for reach and saves. List: ticket creation, weekly reports, and stakeholder updates. Short sentences. No jargon. End with: <em>"I'm building all 3 this month. Follow to see how."</em></div>
+      <div class="task-meta">
+        <span class="task-chip">📅 May 22</span>
+        <span class="task-chip">LinkedIn + X</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="task-card" onclick="toggleTask(this)">
+    <div class="task-check"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 6l3 3 5-5" stroke="white" stroke-width="2" stroke-linecap="round"/></svg></div>
+    <div class="task-body">
+      <div class="task-top">
+        <div class="task-title">Post #5 — Behind the build / something broke</div>
+        <span class="task-tag tag-content">Content</span>
+      </div>
+      <div class="task-desc">Share a mistake, a bug, or a moment of confusion from the week. This is your highest-engagement content type — people love honesty. Even something small: <em>"The AI kept creating duplicate tickets. Here's what I missed."</em> Screenshot or Loom optional.</div>
+      <div class="task-meta">
+        <span class="task-chip">📅 May 25</span>
+        <span class="task-chip">LinkedIn + Instagram</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- WEEK 4 -->
+<div class="week-block">
+  <div class="week-header">
+    <div class="week-badge" style="background:var(--purple);color:white;">Week 4</div>
+    <div class="week-title">Build 3 + End of Month Wrap</div>
+    <div class="week-dates">May 28 – Jun 2</div>
+  </div>
+
+  <div class="task-card" onclick="toggleTask(this)">
+    <div class="task-check"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 6l3 3 5-5" stroke="white" stroke-width="2" stroke-linecap="round"/></svg></div>
+    <div class="task-body">
+      <div class="task-top">
+        <div class="task-title">Build Automation #3 — State of the Product Report</div>
+        <span class="task-tag tag-automation">Automation</span>
+      </div>
+      <div class="task-desc">Pull KPIs from PostHog or Mixpanel weekly. AI summarises into a "State of the Product" report — active users, feature adoption, error rates, top drop-off points. The second part: if a feature triggers repeated error events in logs, auto-create a high-priority bug ticket in Linear. This is the feedback loop.</div>
+      <div class="task-meta">
+        <span class="task-chip">📅 May 28–30</span>
+        <span class="task-chip">⏱ 4–5 hours</span>
+        <span class="task-chip">Make + PostHog/Mixpanel + AI + Linear</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="task-card" onclick="toggleTask(this)">
+    <div class="task-check"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 6l3 3 5-5" stroke="white" stroke-width="2" stroke-linecap="round"/></svg></div>
+    <div class="task-body">
+      <div class="task-top">
+        <div class="task-title">Post #6 — "Month 1 in review"</div>
+        <span class="task-tag tag-content">Content</span>
+      </div>
+      <div class="task-desc">Wrap up May with a recap post. What you built, what you learned, what surprised you. Be honest — you don't need to make it sound perfect. This builds trust and is one of the most shareable post types. End with what's coming in June.</div>
+      <div class="task-meta">
+        <span class="task-chip">📅 May 31</span>
+        <span class="task-chip">LinkedIn + X + Instagram carousel</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="task-card" onclick="toggleTask(this)">
+    <div class="task-check"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 6l3 3 5-5" stroke="white" stroke-width="2" stroke-linecap="round"/></svg></div>
+    <div class="task-body">
+      <div class="task-top">
+        <div class="task-title">Set up Product OS website (simple landing page)</div>
+        <span class="task-tag tag-setup">Setup</span>
+      </div>
+      <div class="task-desc">First week of June. Use <strong>Framer, Carrd, or Notion</strong> — keep it one page. Sections: What is Product OS, who it's for, what you're building, and an email signup. No need for anything complex yet. The goal is a link in your bio that explains the brand properly.</div>
+      <div class="task-meta">
+        <span class="task-chip">📅 June 2–6</span>
+        <span class="task-chip">⏱ 2–3 hours</span>
+        <span class="task-chip">Framer / Carrd</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- JUNE PREVIEW -->
+<div class="week-block">
+  <div class="week-header">
+    <div class="week-badge" style="background:var(--blue);color:white;">June</div>
+    <div class="week-title">Automation #4 + Website + First Freelance Offer</div>
+    <div class="week-dates">June 2 – 30</div>
+  </div>
+
+  <div class="task-card" onclick="toggleTask(this)">
+    <div class="task-check"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 6l3 3 5-5" stroke="white" stroke-width="2" stroke-linecap="round"/></svg></div>
+    <div class="task-body">
+      <div class="task-top">
+        <div class="task-title">Build Automation #4 — Investor Update Generator</div>
+        <span class="task-tag tag-automation">Automation</span>
+      </div>
+      <div class="task-desc">Triggered monthly. Pulls key metrics from your tools (Jira, PostHog, Notion). AI writes a clean investor update draft — highlights, challenges, asks. Delivered as a Google Doc or email draft. Founders and startup PMs will love this — great for your freelance pitch.</div>
+      <div class="task-meta">
+        <span class="task-chip">📅 June 9–13</span>
+        <span class="task-chip">⏱ 3–4 hours</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="task-card" onclick="toggleTask(this)">
+    <div class="task-check"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 6l3 3 5-5" stroke="white" stroke-width="2" stroke-linecap="round"/></svg></div>
+    <div class="task-body">
+      <div class="task-top">
+        <div class="task-title">Make your first freelance offer</div>
+        <span class="task-tag tag-strategy">Strategy</span>
+      </div>
+      <div class="task-desc">By mid-June you'll have 4 automations built and documented. Reach out to 3–5 founders or PMs in your network. Offer to audit their workflow and build one automation for free (or a small fee). This becomes a case study. You don't need a formal service yet — a DM is enough to start.</div>
+      <div class="task-meta">
+        <span class="task-chip">📅 June 16–20</span>
+        <span class="task-chip">DMs on LinkedIn</span>
+      </div>
+    </div>
+  </div>
+</div>
+```
+
+  </div>
+
+  <!-- ════════════════════════════
+       TAB 2 — CONTENT PLAN
+  ════════════════════════════ -->
+
+  <div class="tab-panel" id="tab-content">
+    <div style="margin-bottom:32px;">
+      <p class="task-desc" style="font-size:15px;line-height:1.8;">Post <strong>2–3 times per week</strong> across LinkedIn, X, and Instagram. LinkedIn is your priority — it drives the most value for your PM + freelance goals. X is for short thoughts and repurposing. Instagram is for visuals and behind-the-scenes.</p>
+    </div>
+
+```
+<div class="week-block">
+  <div class="week-header">
+    <div class="week-badge orange">May 7–13</div>
+    <div class="week-title">Launch Week</div>
+  </div>
+
+  <div class="task-card" onclick="toggleTask(this)">
+    <div class="task-check"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 6l3 3 5-5" stroke="white" stroke-width="2" stroke-linecap="round"/></svg></div>
+    <div class="task-body">
+      <div class="task-top"><div class="task-title">Post 1 — Introduction post</div><span class="task-tag tag-content">Content</span></div>
+      <div class="task-desc">Who you are, what you're building, why. Use the copy in the Setup tab. <strong>Platform:</strong> LinkedIn (primary) → repurpose to X same day.</div>
+      <div class="task-meta"><span class="task-chip">📅 May 12</span><span class="task-chip">LinkedIn + X</span></div>
+    </div>
+  </div>
+</div>
+
+<div class="week-block">
+  <div class="week-header">
+    <div class="week-badge amber">May 14–20</div>
+    <div class="week-title">Build Week 1</div>
+  </div>
+
+  <div class="task-card" onclick="toggleTask(this)">
+    <div class="task-check"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 6l3 3 5-5" stroke="white" stroke-width="2" stroke-linecap="round"/></svg></div>
+    <div class="task-body">
+      <div class="task-top"><div class="task-title">Post 2 — "Here's what I'm building and why it matters"</div><span class="task-tag tag-content">Content</span></div>
+      <div class="task-desc">Explain Automation #1 before it's done. Show the Make canvas screenshot. Talk about the problem: PMs waste time writing tickets manually. <strong>Hook:</strong> "How many hours a week do you spend writing Jira tickets? I'm automating mine."</div>
+      <div class="task-meta"><span class="task-chip">📅 May 15</span><span class="task-chip">LinkedIn + X</span></div>
+    </div>
+  </div>
+
+  <div class="task-card" onclick="toggleTask(this)">
+    <div class="task-check"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 6l3 3 5-5" stroke="white" stroke-width="2" stroke-linecap="round"/></svg></div>
+    <div class="task-body">
+      <div class="task-top"><div class="task-title">Post 3 — Demo: Automation #1 is live</div><span class="task-tag tag-content">Content</span></div>
+      <div class="task-desc">Screen record or Loom of the automation running. Show transcript going in, ticket coming out. Under 60 seconds. Caption: <em>"I just automated the most annoying part of my PM job. Paste a meeting transcript → get a Jira ticket. No manual work."</em></div>
+      <div class="task-meta"><span class="task-chip">📅 May 18</span><span class="task-chip">LinkedIn + X + Instagram Reel</span></div>
+    </div>
+  </div>
+</div>
+
+<div class="week-block">
+  <div class="week-header">
+    <div class="week-badge green">May 21–27</div>
+    <div class="week-title">Value + Behind the Scenes</div>
+  </div>
+
+  <div class="task-card" onclick="toggleTask(this)">
+    <div class="task-check"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 6l3 3 5-5" stroke="white" stroke-width="2" stroke-linecap="round"/></svg></div>
+    <div class="task-body">
+      <div class="task-top"><div class="task-title">Post 4 — "3 things every PM should automate"</div><span class="task-tag tag-content">Content</span></div>
+      <div class="task-desc">List post: ticket creation, weekly reports, stakeholder updates. Short, punchy, practical. No jargon. Great for saves and shares. End with a follow CTA.</div>
+      <div class="task-meta"><span class="task-chip">📅 May 22</span><span class="task-chip">LinkedIn + X</span></div>
+    </div>
+  </div>
+
+  <div class="task-card" onclick="toggleTask(this)">
+    <div class="task-check"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 6l3 3 5-5" stroke="white" stroke-width="2" stroke-linecap="round"/></svg></div>
+    <div class="task-body">
+      <div class="task-top"><div class="task-title">Post 5 — Something broke / behind the build</div><span class="task-tag tag-content">Content</span></div>
+      <div class="task-desc">Share one honest moment of confusion or failure from building this week. What broke, what you learned. This is your most human content and usually your best performing. Even a small thing counts.</div>
+      <div class="task-meta"><span class="task-chip">📅 May 25</span><span class="task-chip">LinkedIn + Instagram</span></div>
+    </div>
+  </div>
+
+  <div class="task-card" onclick="toggleTask(this)">
+    <div class="task-check"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 6l3 3 5-5" stroke="white" stroke-width="2" stroke-linecap="round"/></svg></div>
+    <div class="task-body">
+      <div class="task-top"><div class="task-title">Post 6 — "CEOs waste hours on this every week"</div><span class="task-tag tag-content">Content</span></div>
+      <div class="task-desc">Expand your audience beyond PMs. Talk about what startup CEOs and founders lose time on — investor updates, status reports, team updates. Tease that you're building an automation for this. Pulls in a new audience and sets up Automation #4.</div>
+      <div class="task-meta"><span class="task-chip">📅 May 27</span><span class="task-chip">LinkedIn + X</span></div>
+    </div>
+  </div>
+</div>
+
+<div class="week-block">
+  <div class="week-header">
+    <div class="week-badge" style="background:var(--purple);color:white;">May 28 – Jun 2</div>
+    <div class="week-title">Month Wrap</div>
+  </div>
+
+  <div class="task-card" onclick="toggleTask(this)">
+    <div class="task-check"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 6l3 3 5-5" stroke="white" stroke-width="2" stroke-linecap="round"/></svg></div>
+    <div class="task-body">
+      <div class="task-top"><div class="task-title">Post 7 — Demo: Automation #2 (Weekly PM Report)</div><span class="task-tag tag-content">Content</span></div>
+      <div class="task-desc">Show the weekly report automation running. Screenshot of the output email or Slack message. Talk about how this changes Monday morning for a PM — no more manually pulling updates.</div>
+      <div class="task-meta"><span class="task-chip">📅 May 29</span><span class="task-chip">LinkedIn + Instagram Reel</span></div>
+    </div>
+  </div>
+
+  <div class="task-card" onclick="toggleTask(this)">
+    <div class="task-check"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 6l3 3 5-5" stroke="white" stroke-width="2" stroke-linecap="round"/></svg></div>
+    <div class="task-body">
+      <div class="task-top"><div class="task-title">Post 8 — Month 1 in review</div><span class="task-tag tag-content">Content</span></div>
+      <div class="task-desc">A honest recap of May. What you built, learned, what surprised you, what was harder than expected. Share a number: hours saved, automations live, followers gained. End with what's coming in June. This becomes a carousel on Instagram.</div>
+      <div class="task-meta"><span class="task-chip">📅 May 31</span><span class="task-chip">LinkedIn + X + Instagram carousel</span></div>
+    </div>
+  </div>
+</div>
+```
+
+  </div>
+
+  <!-- ════════════════════════════
+       TAB 3 — AUTOMATIONS
+  ════════════════════════════ -->
+
+  <div class="tab-panel" id="tab-automations">
+    <div style="margin-bottom:32px;">
+      <p class="task-desc" style="font-size:15px;line-height:1.8;">4 automations to build in May–June. Each one drives 2–3 content posts and builds your portfolio for freelance.</p>
+    </div>
+
+```
+<div class="auto-grid">
+
+  <div class="auto-card">
+    <div class="auto-num">Automation 01 · Build Week 1</div>
+    <div class="auto-title">Transcript → AI → Jira/Linear Ticket</div>
+    <div class="auto-desc">Paste any meeting transcript or conversation. AI decides ticket type, writes a user story, acceptance criteria, and suggests an assignee. Ticket created automatically.</div>
+    <div class="auto-flow">
+      <span class="flow-step">Tally Form</span>
+      <span class="flow-arrow">→</span>
+      <span class="flow-step">AI Analysis</span>
+      <span class="flow-arrow">→</span>
+      <span class="flow-step">Parse JSON</span>
+      <span class="flow-arrow">→</span>
+      <span class="flow-step">Jira/Linear</span>
+      <span class="flow-arrow">→</span>
+      <span class="flow-step">Slack alert</span>
+    </div>
+    <div class="auto-week">📅 Build: May 14–16</div>
+    <div class="auto-content-hook">💡 Content: "I automated the most annoying PM task" — demo video, before/after post</div>
+  </div>
+
+  <div class="auto-card">
+    <div class="auto-num">Automation 02 · Build Week 2</div>
+    <div class="auto-title">Weekly PM Report from Jira/Linear</div>
+    <div class="auto-desc">Every Monday, pulls open tickets, shipped items, and blockers. AI writes a clean weekly summary and sends it to inbox or Slack. Works for the whole team too.</div>
+    <div class="auto-flow">
+      <span class="flow-step">Schedule trigger</span>
+      <span class="flow-arrow">→</span>
+      <span class="flow-step">Pull Jira/Linear</span>
+      <span class="flow-arrow">→</span>
+      <span class="flow-step">AI summary</span>
+      <span class="flow-arrow">→</span>
+      <span class="flow-step">Email/Slack</span>
+    </div>
+    <div class="auto-week">📅 Build: May 21–23</div>
+    <div class="auto-content-hook">💡 Content: "My Monday report now writes itself" — show the output, talk time saved</div>
+  </div>
+
+  <div class="auto-card">
+    <div class="auto-num">Automation 03 · Build Week 3</div>
+    <div class="auto-title">State of the Product + Feedback Loop</div>
+    <div class="auto-desc">Pulls KPIs from PostHog or Mixpanel weekly. AI writes a "State of the Product" report. If a feature triggers repeated errors in logs, automatically creates a high-priority bug in Linear.</div>
+    <div class="auto-flow">
+      <span class="flow-step">PostHog/Mixpanel</span>
+      <span class="flow-arrow">→</span>
+      <span class="flow-step">AI report</span>
+      <span class="flow-arrow">→</span>
+      <span class="flow-step">Email digest</span>
+      <span class="flow-arrow">+</span>
+      <span class="flow-step">Error detected</span>
+      <span class="flow-arrow">→</span>
+      <span class="flow-step">Linear bug ticket</span>
+    </div>
+    <div class="auto-week">📅 Build: May 28–30</div>
+    <div class="auto-content-hook">💡 Content: "Analytics → auto bug ticket — the feedback loop no one talks about"</div>
+  </div>
+
+  <div class="auto-card">
+    <div class="auto-num">Automation 04 · June</div>
+    <div class="auto-title">Investor Update Generator</div>
+    <div class="auto-desc">Triggered monthly. Pulls metrics from your stack. AI writes a complete investor update draft — highlights, challenges, asks, and next steps. Delivered as a Google Doc or email draft.</div>
+    <div class="auto-flow">
+      <span class="flow-step">Monthly trigger</span>
+      <span class="flow-arrow">→</span>
+      <span class="flow-step">Pull metrics</span>
+      <span class="flow-arrow">→</span>
+      <span class="flow-step">AI writes draft</span>
+      <span class="flow-arrow">→</span>
+      <span class="flow-step">Google Doc</span>
+    </div>
+    <div class="auto-week">📅 Build: June 9–13</div>
+    <div class="auto-content-hook">💡 Content: "CEOs spend hours on investor updates. This automation does it in minutes."</div>
+  </div>
+
+</div>
+```
+
+  </div>
+
+  <!-- ════════════════════════════
+       TAB 4 — BIOS & HANDLES
+  ════════════════════════════ -->
+
+  <div class="tab-panel" id="tab-bios">
+    <div style="margin-bottom:28px;">
+      <p class="task-desc" style="font-size:15px;line-height:1.8;">Use these bios when setting up your personal profiles and Product OS pages. Copy exactly or personalise slightly — just keep the core message.</p>
+    </div>
+
+```
+<h3 style="font-family:'Nunito',sans-serif;font-weight:800;font-size:18px;margin-bottom:16px;">Morenike Adeyemi — Personal Profiles</h3>
+<div class="bio-grid" style="margin-bottom:36px;">
+  <div class="bio-card">
+    <div class="bio-platform">
+      <div class="bio-icon bio-li">in</div>
+      <div class="bio-platform-name">LinkedIn</div>
+    </div>
+    <div class="bio-text">
+      <button class="copy-btn" style="position:relative;top:0;right:0;float:right;margin-bottom:8px;" onclick="copyText(this)">COPY</button>
+      Product Manager with a design and analytics background. I'm learning AI automation with Make — and building Product OS to help PMs, CEOs, and startups automate the work that slows them down. Sharing everything as I go.
+    </div>
+  </div>
+  <div class="bio-card">
+    <div class="bio-platform">
+      <div class="bio-icon bio-x">𝕏</div>
+      <div class="bio-platform-name">X (Twitter)</div>
+    </div>
+    <div class="bio-text">
+      <button class="copy-btn" style="position:relative;top:0;right:0;float:right;margin-bottom:8px;" onclick="copyText(this)">COPY</button>
+      PM | product designer at heart | learning AI automation in public. Building @ProductOS for PMs & founders who want to work smarter.
+    </div>
+  </div>
+  <div class="bio-card">
+    <div class="bio-platform">
+      <div class="bio-icon bio-ig">📸</div>
+      <div class="bio-platform-name">Instagram</div>
+    </div>
+    <div class="bio-text">
+      <button class="copy-btn" style="position:relative;top:0;right:0;float:right;margin-bottom:8px;" onclick="copyText(this)">COPY</button>
+      PM learning AI automation 🤖 Sharing what I build, what breaks & what saves me hours. Founder of Product OS.
+    </div>
+  </div>
+</div>
+
+<h3 style="font-family:'Nunito',sans-serif;font-weight:800;font-size:18px;margin-bottom:16px;">Product OS — Brand Pages</h3>
+<div class="bio-grid">
+  <div class="bio-card">
+    <div class="bio-platform">
+      <div class="bio-icon bio-li">in</div>
+      <div class="bio-platform-name">LinkedIn Page</div>
+    </div>
+    <div class="bio-text">
+      <button class="copy-btn" style="position:relative;top:0;right:0;float:right;margin-bottom:8px;" onclick="copyText(this)">COPY</button>
+      Product OS helps PMs, founders, and startup operators automate the work that slows them down — using Make and AI. Resources, templates, and builds shared weekly.
+    </div>
+  </div>
+  <div class="bio-card">
+    <div class="bio-platform">
+      <div class="bio-icon bio-x">𝕏</div>
+      <div class="bio-platform-name">X (Twitter)</div>
+    </div>
+    <div class="bio-text">
+      <button class="copy-btn" style="position:relative;top:0;right:0;float:right;margin-bottom:8px;" onclick="copyText(this)">COPY</button>
+      Automations, frameworks & tools for PMs and founders who want to move faster. Built by @MorenikeAdeyemi 🔧
+    </div>
+  </div>
+  <div class="bio-card">
+    <div class="bio-platform">
+      <div class="bio-icon bio-ig">📸</div>
+      <div class="bio-platform-name">Instagram</div>
+    </div>
+    <div class="bio-text">
+      <button class="copy-btn" style="position:relative;top:0;right:0;float:right;margin-bottom:8px;" onclick="copyText(this)">COPY</button>
+      Automate the work. Focus on the product. 🚀 Make automations for PMs, CEOs & startup teams.
+    </div>
+  </div>
+</div>
+
+<div class="divider"></div>
+<div class="task-card" style="background:var(--black);border-color:transparent;cursor:default;">
+  <div class="task-body">
+    <div class="task-top"><div class="task-title" style="color:white;">Brand Quick Reference</div></div>
+    <div class="task-desc" style="color:rgba(255,255,255,0.5);">
+      <strong style="color:var(--amber);">Display font:</strong> Nunito (Bold/ExtraBold) &nbsp;|&nbsp;
+      <strong style="color:var(--amber);">Body font:</strong> DM Sans &nbsp;|&nbsp;
+      <strong style="color:var(--amber);">Black:</strong> #0D0D0D &nbsp;|&nbsp;
+      <strong style="color:var(--amber);">Orange:</strong> #E8521A &nbsp;|&nbsp;
+      <strong style="color:var(--amber);">Amber:</strong> #F2A93B &nbsp;|&nbsp;
+      <strong style="color:var(--amber);">Cream:</strong> #F5F0E8
+    </div>
+  </div>
+</div>
+```
+
+  </div>
+
+</main>
+
+<footer>
+  <div class="f-logo">Product <span>OS</span></div>
+  <p>Master Plan · May – June 2025 · Built by Morenike Adeyemi</p>
+</footer>
+
+<script>
+  // Tab switching
+  function switchTab(id) {
+    document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+    document.getElementById('tab-' + id).classList.add('active');
+    event.target.classList.add('active');
+    updateProgress();
+  }
+
+  // Toggle task done
+  function toggleTask(card) {
+    card.classList.toggle('done');
+    updateProgress();
+  }
+
+  // Progress
+  function updateProgress() {
+    const all = document.querySelectorAll('.task-card');
+    const done = document.querySelectorAll('.task-card.done');
+    const pct = Math.round((done.length / all.length) * 100);
+    document.getElementById('progressFill').style.width = pct + '%';
+    document.getElementById('progressPct').textContent = pct + '%';
+  }
+
+  // Copy text
+  function copyText(btn) {
+    const block = btn.closest('.copy-block, .bio-text');
+    const clone = block.cloneNode(true);
+    clone.querySelectorAll('button').forEach(b => b.remove());
+    const text = clone.innerText.trim();
+    navigator.clipboard.writeText(text).then(() => {
+      btn.textContent = 'COPIED!';
+      setTimeout(() => btn.textContent = 'COPY', 2000);
+    });
+  }
+
+  // Animate progress on load
+  window.addEventListener('load', () => {
+    setTimeout(updateProgress, 300);
+  });
+</script>
+
+</body>
+</html>
